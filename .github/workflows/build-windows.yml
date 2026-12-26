@@ -31,6 +31,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Download the Electron runtime
+        run: npx install-electron
+
       - name: Build the app and the installer
         run: npm run dist
 
