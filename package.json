@@ -1,0 +1,95 @@
+{
+  "name": "whiteboard",
+  "productName": "Whiteboard",
+  "version": "1.0.0",
+  "description": "Personal infinite workspace for drawing, writing and engineering diagrams",
+  "author": "Whiteboard",
+  "private": true,
+  "license": "MIT",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "build:renderer": "vite build",
+    "build:main": "tsc -p tsconfig.main.json",
+    "build": "npm run build:main && npm run build:renderer",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "npm run build && electron .",
+    "test": "vitest run",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "icon": "electron scripts/make-icon.cjs",
+    "dist": "npm run build && node scripts/dist.mjs",
+    "shortcuts": "node scripts/make-shortcuts.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "lucide-react": "1.96.0",
+    "perfect-freehand": "1.2.3",
+    "playwright-core": "1.66.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  },
+  "build": {
+    "appId": "local.whiteboard.app",
+    "productName": "Whiteboard",
+    "copyright": "",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "npmRebuild": false,
+    "publish": null,
+    "electronLanguages": [
+      "en-US",
+      "ar"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": true
+    },
+    "nsis": {
+      "artifactName": "Whiteboard Setup.${ext}",
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Whiteboard",
+      "uninstallDisplayName": "Whiteboard",
+      "deleteAppDataOnUninstall": false,
+      "include": "build/installer.nsh"
+    },
+    "fileAssociations": [
+      {
+        "ext": "wboard",
+        "name": "Whiteboard board",
+        "description": "Whiteboard board",
+        "icon": "build/icon.ico"
+      }
+    ],
+    "electronDist": "node_modules/electron/dist",
+    "toolsets": {
+      "winCodeSign": "1.1.0"
+    }
+  }
+}
