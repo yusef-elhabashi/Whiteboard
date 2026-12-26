@@ -6,7 +6,7 @@ A personal, offline whiteboard for Windows 11: an endless canvas for handwriting
 
 ## Install
 
-1. Download `Whiteboard Setup.exe` from this repository's **Releases** page and run it. No installer there yet? Build it yourself, see [For developers](#for-developers).
+1. Download `Whiteboard Setup.exe` from the [latest release](https://github.com/yusef-elhabashi/Whiteboard/releases/latest) and run it.
 2. Windows SmartScreen may say the publisher is unknown, because the installer is not signed with a paid certificate. Choose **More info**, then **Run anyway**.
 3. Pick a folder (or keep the suggested one) and finish. Administrator rights are not needed when installing just for you.
 
